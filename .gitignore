@@ -1,0 +1,53 @@
+# Secrets and environment files (only the .env.example templates are committed)
+.env
+.env.*
+!.env.example
+service-account.json
+google-drive-token.json
+google-drive-oauth-client.json
+sku-platform-local-drive-test-*.json
+*.pem
+*.key
+
+# Large ML model weights (fetched by app.scripts.download_qc_v2_model)
+backend/models/
+
+# Backups and archives
+*.rar
+*.zip
+*.7z
+
+# Logs
+*.log
+logs/
+
+# Python
+.myenv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Test fixtures that are archives on purpose
+!backend/tests/fixtures/archives/*.rar
+!backend/tests/fixtures/archives/*.zip
