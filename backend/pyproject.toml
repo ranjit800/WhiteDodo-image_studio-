@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sku-platform-backend"
+version = "0.1.0"
+description = "FastAPI backend for the AI-Powered SKU Content & Task Management Platform."
+requires-python = ">=3.12"
+dependencies = [
+  "boto3>=1.35.99",
+  "email-validator>=2.2.0",
+  "fastapi>=0.115.6",
+  "google-api-python-client>=2.155.0",
+  "google-auth>=2.37.0",
+  "google-genai>=1.0.0",
+  "httpx>=0.28.1",
+  "motor>=3.6.0",
+  "numpy>=1.26.0",
+  "openai>=1.59.0",
+  "openpyxl>=3.1.5",
+  "Pillow>=10.4.0",
+  "PyMuPDF>=1.25.1",
+  "pytesseract>=0.3.13",
+  "bcrypt>=5.0.0",
+  "pydantic>=2.10.5",
+  "pydantic-settings>=2.7.1",
+  "pymongo>=4.9.2",
+  "PyJWT>=2.10.1",
+  "pypdf>=5.1.0",
+  "PyYAML>=6.0.2",
+  "python-multipart>=0.0.20",
+  "uvicorn[standard]>=0.34.0",
+  "gunicorn>=23.0.0; sys_platform != 'win32'",
+  "uvicorn-worker>=0.4.0; sys_platform != 'win32'"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.4",
+  "pytest-asyncio>=0.25.2",
+  "ruff>=0.9.1"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.qc_assist" = ["criteria.yaml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.flake8-bugbear]
+# require_permission()/require_role() are pure factories returning Depends(...) —
+# same "safe to call in a default argument" shape as fastapi.Depends/Query, which
+# ruff already exempts from B008 by name.
+extend-immutable-calls = ["app.api.permissions.require_permission", "app.api.permissions.require_role"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

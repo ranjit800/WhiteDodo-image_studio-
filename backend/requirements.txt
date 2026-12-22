@@ -1,0 +1,45 @@
+boto3>=1.35.99
+email-validator>=2.2.0
+fastapi>=0.115.6
+fal-client>=0.7.0
+google-api-python-client>=2.155.0
+google-auth>=2.37.0
+google-genai>=1.0.0
+httpx>=0.28.1
+motor>=3.6.0
+numpy>=1.26.0
+openai>=1.59.0
+openpyxl>=3.1.5
+Pillow>=10.4.0
+PyMuPDF>=1.25.1
+pytesseract>=0.3.13
+bcrypt>=5.0.0
+pydantic>=2.10.5
+pydantic-settings>=2.7.1
+pymongo>=4.9.2
+PyJWT>=2.10.1
+pypdf>=5.1.0
+PyYAML>=6.0.2
+python-multipart>=0.0.20
+uvicorn[standard]>=0.34.0
+# Production API on Linux: Gunicorn plus its uvicorn worker class (deploy/gunicorn.conf.py).
+gunicorn>=23.0.0; sys_platform != "win32"
+uvicorn-worker>=0.4.0; sys_platform != "win32"
+
+# System packages (apt, not pip) on the server:
+#   sudo apt-get install -y libarchive-tools tesseract-ocr
+#   libarchive-tools - bsdtar, turns RAR / 7z / TAR uploads into ZIPs (BSDTAR_CMD=/usr/bin/bsdtar)
+#   tesseract-ocr    - the OCR engine pytesseract calls
+
+# Optional: torch/transformers/scipy/scikit-image (Grounded-SAM head-mask
+# segmentation) live in requirements-ml.txt, not here. That keeps this file
+# a fast, reliable install everywhere - torch's wheel has a deeply nested
+# license file path that pip fails to extract on Windows once you're near
+# MAX_PATH, which used to abort this whole install partway through and skip
+# every package after it (including fastapi). See requirements-ml.txt for
+# how to opt in.
+
+# Test and lint tooling
+pytest>=8.3.4
+pytest-asyncio>=0.25.2
+ruff>=0.9.1
