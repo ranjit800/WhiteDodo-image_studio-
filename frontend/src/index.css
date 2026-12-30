@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+/* Palette lifted from the "Commerce Image Studio" reference: warm cream background,
+   coral/terracotta accent, dark ink text, and a near-black panel used specifically
+   for the Prompt Composer's dark section. */
+@theme {
+  --color-cream: #f6f1e7;
+  --color-cream-100: #efe8d8;
+  --color-surface: #fdfbf6;
+  --color-coral: #e1573c;
+  --color-coral-dark: #c8462e;
+  --color-ink: #1f1b16;
+  --color-ink-600: #4a453c;
+  --color-ink-400: #8a8375;
+  --color-border-warm: #e7dfd0;
+  --color-panel-dark: #171512;
+  --color-panel-dark-100: #26221d;
+
+  /* Additive status tones for StatusBadge (danger/neutral already covered by
+     coral/cream-100 above; success/warning/info had none and were previously
+     hardcoded as arbitrary hex inside StatusBadge itself). */
+  --color-success: #4c6b2f;
+  --color-success-soft: #eaf1e0;
+  --color-warning: #b4772f;
+  --color-warning-soft: #f6ead9;
+  --color-info: #3e6b77;
+  --color-info-soft: #e3edef;
+
+  --font-sans: "Segoe UI", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", ui-serif, serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Shared Admin/QC dashboard palette, light-mode defaults. Dark
+   overrides below (a straightforward darker variant, not gradient/glassmorphic).
+   Scoped to the dashboard shell, so these never affect team-leader/employee screens. */
+@theme {
+  --color-admin-canvas: #f6f8f6;
+  --color-admin-surface: #ffffff;
+  --color-admin-surface-sunken: #eef2ee;
+  --color-admin-border: #e2e8e2;
+  --color-admin-border-strong: #cbd6cb;
+  --color-admin-ink: #16211c;
+  --color-admin-ink-muted: #5b6b60;
+  --color-admin-ink-faint: #93a39a;
+  --color-admin-accent: #166534;
+  --color-admin-accent-strong: #14532d;
+  --color-admin-accent-soft: #e7f3ea;
+  --color-admin-accent-ring: #22c55e;
+  --color-admin-accent-text: #166534;
+  --color-admin-accent-foreground: #ffffff;
+  --color-admin-success: #16a34a;
+  --color-admin-success-soft: #ecfdf3;
+  --color-admin-warning: #d97706;
+  --color-admin-warning-soft: #fffbeb;
+  --color-admin-danger: #dc2626;
+  --color-admin-danger-soft: #fef2f2;
+  --color-admin-info: #0284c7;
+  --color-admin-info-soft: #f0f9ff;
+}
+
+[data-admin-theme="dark"] {
+  --color-admin-canvas: #0e1512;
+  --color-admin-surface: #141b17;
+  --color-admin-surface-sunken: #1b2420;
+  --color-admin-border: #253029;
+  --color-admin-border-strong: #35433a;
+  --color-admin-ink: #eef2ef;
+  --color-admin-ink-muted: #9db0a3;
+  --color-admin-ink-faint: #6c8176;
+  --color-admin-accent: #22c55e;
+  --color-admin-accent-strong: #16a34a;
+  --color-admin-accent-soft: #143324;
+  --color-admin-accent-ring: #4ade80;
+  --color-admin-accent-text: #22c55e;
+  --color-admin-accent-foreground: #ffffff;
+  --color-admin-success: #22c55e;
+  --color-admin-success-soft: #0f2a1b;
+  --color-admin-warning: #f59e0b;
+  --color-admin-warning-soft: #2e2007;
+  --color-admin-danger: #f87171;
+  --color-admin-danger-soft: #2c1315;
+  --color-admin-info: #38bdf8;
+  --color-admin-info-soft: #06202e;
+}
+
+/* QC keeps the shared dashboard system but uses an inspection-focused amber
+   accent. Neutral surfaces prevent the accent from overwhelming the workspace. */
+.qc-theme,
+[data-dashboard-theme="qc"] {
+  --color-admin-canvas: #fafaf9;
+  --color-admin-surface: #ffffff;
+  --color-admin-surface-sunken: #f7f5f0;
+  --color-admin-border: #e7e5e4;
+  --color-admin-border-strong: #d6d3d1;
+  --color-admin-ink: #1c1917;
+  --color-admin-ink-muted: #57534e;
+  --color-admin-ink-faint: #a8a29e;
+  --color-admin-accent: #f59e0b;
+  --color-admin-accent-strong: #d97706;
+  --color-admin-accent-soft: #fffbeb;
+  --color-admin-accent-ring: #f59e0b;
+  --color-admin-accent-text: #92400e;
+  --color-admin-accent-foreground: #451a03;
+}
+
+[data-admin-theme="dark"] .qc-theme,
+[data-admin-theme="dark"][data-dashboard-theme="qc"] {
+  --color-admin-canvas: #11100e;
+  --color-admin-surface: #1c1917;
+  --color-admin-surface-sunken: #292524;
+  --color-admin-border: #3b3532;
+  --color-admin-border-strong: #57504b;
+  --color-admin-ink: #fafaf9;
+  --color-admin-ink-muted: #d6d3d1;
+  --color-admin-ink-faint: #8f8882;
+  --color-admin-accent: #f59e0b;
+  --color-admin-accent-strong: #d97706;
+  --color-admin-accent-soft: #3a2607;
+  --color-admin-accent-ring: #f59e0b;
+  --color-admin-accent-text: #f59e0b;
+  --color-admin-accent-foreground: #451a03;
+}
+
+/* Legacy screen fragments embedded in the shared dashboard shell use the original
+   semantic tokens. Alias them here so they remain readable in both dashboard themes. */
+.admin-theme {
+  --color-cream: var(--color-admin-canvas);
+  --color-cream-100: var(--color-admin-surface-sunken);
+  --color-surface: var(--color-admin-surface);
+  --color-ink: var(--color-admin-ink);
+  --color-ink-600: var(--color-admin-ink-muted);
+  --color-ink-400: var(--color-admin-ink-faint);
+  --color-border-warm: var(--color-admin-border);
+}
+
+/* In dark mode the legacy status tints follow the dashboard's dark tones too, so text on
+   them (which inherits the light dark-mode ink) stays readable - e.g. the "lot setup isn't
+   ready" notice. Light mode keeps the warm tints. */
+[data-admin-theme="dark"] .admin-theme {
+  --color-success: var(--color-admin-success);
+  --color-success-soft: var(--color-admin-success-soft);
+  --color-warning: var(--color-admin-warning);
+  --color-warning-soft: var(--color-admin-warning-soft);
+  --color-info: var(--color-admin-info);
+  --color-info-soft: var(--color-admin-info-soft);
+}
+
+/* Native select popups are painted by the browser/OS rather than Tailwind. Tell
+   Chromium to use its dark controls and give options explicit colors so a white
+   system popup can never render white employee names on white. */
+[data-admin-theme="dark"] select {
+  color-scheme: dark;
+}
+
+[data-admin-theme="dark"] select option,
+[data-admin-theme="dark"] select optgroup {
+  background-color: #141b17;
+  color: #eef2ef;
+}
+
+[data-admin-theme="dark"] select option:disabled {
+  color: #9db0a3;
+}
+
+/* Team-leader and employee screens share the dashboard foundation while using
+   role-specific accents for quick visual orientation. */
+.team_leader-theme,
+[data-dashboard-theme="team_leader"] {
+  --color-admin-accent: #2563eb;
+  --color-admin-accent-strong: #1d4ed8;
+  --color-admin-accent-soft: #eff6ff;
+  --color-admin-accent-ring: #60a5fa;
+  --color-admin-accent-text: #1d4ed8;
+}
+
+.employee-theme,
+[data-dashboard-theme="employee"] {
+  --color-admin-accent: #7c3aed;
+  --color-admin-accent-strong: #6d28d9;
+  --color-admin-accent-soft: #f5f3ff;
+  --color-admin-accent-ring: #a78bfa;
+  --color-admin-accent-text: #6d28d9;
+}
+
+[data-admin-theme="dark"] .team_leader-theme,
+[data-admin-theme="dark"][data-dashboard-theme="team_leader"] {
+  --color-admin-accent: #60a5fa;
+  --color-admin-accent-strong: #3b82f6;
+  --color-admin-accent-soft: #172554;
+  --color-admin-accent-ring: #60a5fa;
+  --color-admin-accent-text: #93c5fd;
+}
+
+[data-admin-theme="dark"] .employee-theme,
+[data-admin-theme="dark"][data-dashboard-theme="employee"] {
+  --color-admin-accent: #a78bfa;
+  --color-admin-accent-strong: #8b5cf6;
+  --color-admin-accent-soft: #2e1065;
+  --color-admin-accent-ring: #a78bfa;
+  --color-admin-accent-text: #c4b5fd;
+}
+
+/* Toasts: frosted glass in both themes. They are portaled outside the shell, so they use
+   the document-level dashboard tokens (DashboardShell sets data-admin-theme on <html>).
+   react-toastify 11 injects its own stylesheet at runtime, after this file, so every rule
+   here is scoped under the container's own `app-toasts` class to outrank the library's
+   single-class rules. */
+.Toastify__toast-container.app-toasts {
+  /* Just under the app's top bar, so a toast never covers the bell or the account menu. */
+  top: 4.75rem;
+  right: 1rem;
+  width: min(24rem, calc(100vw - 1.5rem));
+  gap: 0.5rem;
+}
+
+.app-toasts .Toastify__toast.app-toast {
+  --toast-accent: var(--color-admin-info);
+  --toast-glass: color-mix(in srgb, var(--color-admin-surface) 72%, transparent);
+  --toast-sheen: rgb(255 255 255 / 0.6);
+  width: 100%;
+  min-height: 3.5rem;
+  margin-bottom: 0;
+  padding: 0.75rem 2.5rem 0.95rem 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--color-admin-border) 75%, transparent);
+  border-radius: 1rem;
+  background:
+    radial-gradient(130% 150% at 0% 0%, color-mix(in srgb, var(--toast-accent) 16%, transparent) 0%, transparent 55%),
+    var(--toast-glass);
+  color: var(--color-admin-ink);
+  box-shadow:
+    inset 0 1px 0 var(--toast-sheen),
+    0 18px 45px -14px rgb(15 23 42 / 0.35),
+    0 2px 8px rgb(15 23 42 / 0.06);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-admin-theme="dark"] .app-toasts .Toastify__toast.app-toast {
+  --toast-glass: color-mix(in srgb, var(--color-admin-surface) 62%, transparent);
+  --toast-sheen: rgb(255 255 255 / 0.07);
+  box-shadow:
+    inset 0 1px 0 var(--toast-sheen),
+    0 20px 50px -12px rgb(0 0 0 / 0.65),
+    0 2px 8px rgb(0 0 0 / 0.25);
+}
+
+.app-toasts .app-toast.Toastify__toast--success { --toast-accent: var(--color-admin-success); }
+.app-toasts .app-toast.Toastify__toast--error { --toast-accent: var(--color-admin-danger); }
+.app-toasts .app-toast.Toastify__toast--warning { --toast-accent: var(--color-admin-warning); }
+.app-toasts .app-toast.Toastify__toast--info { --toast-accent: var(--color-admin-info); }
+
+/* The type's icon in a round tinted chip. */
+.app-toasts .app-toast .Toastify__toast-icon {
+  width: 1.875rem;
+  height: 1.875rem;
+  margin-inline-end: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--toast-accent);
+  background: color-mix(in srgb, var(--toast-accent) 15%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--toast-accent) 28%, transparent);
+}
+
+.app-toasts .app-toast .Toastify__toast-icon svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.app-toasts .app-toast .Toastify__close-button {
+  top: 0.625rem;
+  right: 0.625rem;
+  color: var(--color-admin-ink-muted);
+  opacity: 0.6;
+}
+
+.app-toasts .app-toast .Toastify__close-button:hover,
+.app-toasts .app-toast .Toastify__close-button:focus-visible {
+  color: var(--color-admin-ink);
+  opacity: 1;
+}
+
+/* A thin rounded accent line, inset at the bottom, on a faint track. */
+.app-toasts .app-toast .Toastify__progress-bar--wrp {
+  left: 1rem;
+  bottom: 0.35rem;
+  width: calc(100% - 2rem);
+  height: 3px;
+  border-radius: 9999px;
+}
+
+.app-toasts .app-toast .Toastify__progress-bar {
+  border-radius: 9999px;
+  background: var(--toast-accent);
+  opacity: 0.85;
+}
+
+.app-toasts .app-toast .Toastify__progress-bar--bg {
+  background: var(--toast-accent);
+  opacity: 0.15;
+}
+
+/* Without backdrop blur, solid glass keeps the text readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-toasts .Toastify__toast.app-toast {
+    --toast-glass: var(--color-admin-surface);
+  }
+}
+
+@media (max-width: 480px) {
+  .Toastify__toast-container.app-toasts {
+    top: 4.25rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+  }
+
+  .app-toasts .Toastify__toast.app-toast {
+    border-radius: 1rem;
+  }
+}
+
+/* Slim scrollbar for scroll areas on dark panels: a thin rounded thumb on a clear track,
+   brighter on hover, accent green while dragged, and no arrow buttons. */
+.scrollbar-slick {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+
+/* Chromium ignores the ::-webkit-scrollbar styling below whenever scrollbar-width or
+   scrollbar-color is set, so browsers with those pseudo-elements reset both first.
+   Firefox doesn't match this block and keeps the standard thin bar above. */
+@supports selector(::-webkit-scrollbar) {
+  .scrollbar-slick {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  .scrollbar-slick::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-slick::-webkit-scrollbar-track,
+  .scrollbar-slick::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  .scrollbar-slick::-webkit-scrollbar-button {
+    display: none;
+  }
+  /* The transparent border insets the thumb into a 4px pill floating in the gutter. */
+  .scrollbar-slick::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.2) padding-box;
+  }
+  .scrollbar-slick:hover::-webkit-scrollbar-thumb {
+    background-color: rgb(255 255 255 / 0.4);
+  }
+  .scrollbar-slick::-webkit-scrollbar-thumb:active {
+    background-color: rgb(143 193 92 / 0.9);
+  }
+}
+
+/* Login glass card: browsers paint autofilled fields pale with dark text; keep them
+   transparent with white text so they match the other glass fields. */
+.login-glass input:-webkit-autofill,
+.login-glass input:-webkit-autofill:hover,
+.login-glass input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}

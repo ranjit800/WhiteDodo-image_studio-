@@ -1,0 +1,28 @@
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .svg .map
+
+# Production frontend: https://whitedodo.ai/image_studio/
+# Production API (compiled via VITE_API_BASE_URL): https://studioapi.oneraymond.in
+
+<IfModule mod_headers.c>
+  # Always load the newest Vite entry point after a deployment. Hashed assets
+  # referenced by this file remain safely cacheable by the browser.
+  <Files "index.html">
+    Header always set Cache-Control "no-cache, no-store, must-revalidate"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </Files>
+</IfModule>
+
+RewriteEngine On
+RewriteBase /image_studio/
+
+# Serve real Vite assets and other static files directly.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Let React Router handle every remaining application route.
+RewriteRule ^ index.html [L]
